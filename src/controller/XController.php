@@ -46,7 +46,7 @@ class AdminController
         $stmt->bindParam(':eventName', $eventName, PDO::PARAM_STR);
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    
+
         // Si el evento ya existe, informar al usuario y salir del método.
         if ($result['count'] > 0) {
             $_SESSION['error_message'] = "El evento '$eventName' ya existe en la base de datos, inténtelo de nuevo.";
@@ -98,7 +98,7 @@ class AdminController
             header('Location: ../view/admin_profile.php');
             exit();
         }
-        
+
         // Actualización del evento.
         $stmt = $this->conn->prepare("UPDATE EVENTO 
         SET nombre = :newEventName, localizacion = :newEventLocation, tipo = :newEventType 
@@ -122,9 +122,9 @@ class AdminController
 
     public function delete(): void
     {
-        $eventName = $_POST['eventname'];
+        $eventName = $_POST['eventName'];
         // Manejo de errores de parte del servidor.
-        if (!empty($eventName)) {
+        if (empty($eventName)) {
             $_SESSION['error_message'] = "Todos los campos son obligatorios.";
             header('Location: ../view/admin_profile.php');
             exit();
